@@ -13,23 +13,21 @@ macro_rules! env {
     };
 }
 
-#[macro_export]
-macro_rules! bool_parser {
-    ($truthy:ident) => {
-        $crate::parse::get_bool_parser(&$truthy)
-    };
-}
-
 #[cfg(test)]
 mod tests {
-    use crate::types::LazyHashSet;
+    use phf::phf_set;
 
-    static TRUTHY: LazyHashSet<String> = crate::macros::lazy::string_hashset!(
+    use crate::types::ConstHashSet;
+    use crate::macros::parse::bool_parser;
+
+    const TRUTHY: ConstHashSet<str> = phf_set!(
         "yes", "on", "enabled"
     );
 
+    bool_parser!(bool_parser, TRUTHY);
+
     env!(get_my_envvar, "MY_STR", "default");
-    env!(get_my_bool_envvar, "MY_BOOL", bool, false, bool_parser!(TRUTHY));
+    env!(get_my_bool_envvar, "MY_BOOL", bool, false, bool_parser);
     
     #[test]
     fn test_env_macro() {

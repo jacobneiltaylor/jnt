@@ -1,0 +1,51 @@
+#[macro_export]
+macro_rules! int_parser {
+    ($name:ident, $radix:literal, $typ:ty) => {
+        fn $name(value: &str) -> $crate::types::StdResult<$typ> {
+            $crate::parse::parse_int::<$typ>(value, $radix)
+        }
+    };
+}
+
+#[macro_export]
+macro_rules! bool_parser {
+    ($name:ident, $truthy:tt) => {
+        fn $name(value: &str) -> $crate::types::BoolResult {
+            Ok($crate::parse::parse_bool(value, $truthy))
+        }
+    };
+}
+
+pub use int_parser;
+pub use bool_parser;
+
+#[cfg(test)]
+mod tests {
+    use phf::phf_set;
+
+    use crate::types::ConstHashSet;
+
+    const CONST_TRUTHY: ConstHashSet<str> = phf_set!(
+        "yes", "on", "enabled"
+    );
+
+    int_parser!(octal_u16, 8, u16);
+    int_parser!(decimal_i32, 10, i32);
+    int_parser!(hexadecimal_u64, 16, u64);
+
+    bool_parser!(const_bool_parser, CONST_TRUTHY);
+
+    #[test]
+    fn test_int_parser_macro() {
+        assert_eq!(octal_u16("10").unwrap(), 8);
+        assert_eq!(decimal_i32("10").unwrap(), 10);
+        assert_eq!(hexadecimal_u64("10").unwrap(), 16);
+    }
+
+    #[test]
+    fn test_bool_parser_macro() {
+        assert!(const_bool_parser("yes").unwrap());
+        assert!(const_bool_parser("on").unwrap());
+        assert!(const_bool_parser("enabled").unwrap());
+    }
+}
