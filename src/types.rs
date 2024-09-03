@@ -12,6 +12,12 @@ pub type StaticHashSet<T> = Lazy<HashSet<T>>;
 pub type ConstHashMap<K, V> = phf::Map<&'static K, &'static V>;
 pub type ConstHashSet<T> = phf::Set<&'static T>;
 
+#[cfg(unix)]
+pub type UnixListener = std::os::unix::net::UnixListener;
+
+#[cfg(not(unix))]
+pub type UnixListener = ();
+
 pub trait Container<T> {
     fn contains_item(self, item: T) -> bool;
 }

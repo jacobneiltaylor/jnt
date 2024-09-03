@@ -3,14 +3,11 @@ use num_traits::Num;
 use crate::types::{StdResult, Container};
 
 pub fn parse_int<T: Num>(token: &str, radix: u32) -> StdResult<T> where <T as Num>::FromStrRadixErr: Error, <T as Num>::FromStrRadixErr: 'static {
-    match <T as Num>::from_str_radix(token, radix) {
-        Ok(i) => Ok(i),
-        Err(e) => Err(Box::new(e)),
-    }
+    Ok(<T as Num>::from_str_radix(token, radix)?)
 }
 
 pub fn parse_bool(token: &str, truthy: impl Container<String>) -> bool {
-    return truthy.contains_item(token.to_string())
+    truthy.contains_item(token.to_string())
 }
 
 #[cfg(test)]

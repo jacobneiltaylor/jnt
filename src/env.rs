@@ -7,10 +7,7 @@ pub fn get_env_def(name: &str, def: &str) -> String {
 }
 
 pub fn parse_env<T>(name: &str, parse_fn: impl Fn(&str)->StdResult<T>) -> StdResult<T> {
-    match env::var(name) {
-        Ok(s) => parse_fn(&s),
-        Err(e) => Err(Box::new(e)),
-    }
+    parse_fn(&env::var(name)?)
 }
 
 pub fn parse_env_def<T>(name: &str, parse_fn: impl Fn(&str)->StdResult<T>, def: T) -> T {
@@ -19,4 +16,3 @@ pub fn parse_env_def<T>(name: &str, parse_fn: impl Fn(&str)->StdResult<T>, def: 
         Err(_) => def, 
     }
 }
-
