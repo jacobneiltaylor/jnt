@@ -6,13 +6,13 @@ pub fn get_env_def(name: &str, def: &str) -> String {
     env::var(name).unwrap_or(def.into())
 }
 
-pub fn parse_env<T>(name: &str, parse_fn: impl Fn(&str)->StdResult<T>) -> StdResult<T> {
+pub fn parse_env<T>(name: &str, parse_fn: impl Fn(&str) -> StdResult<T>) -> StdResult<T> {
     parse_fn(&env::var(name)?)
 }
 
-pub fn parse_env_def<T>(name: &str, parse_fn: impl Fn(&str)->StdResult<T>, def: T) -> T {
+pub fn parse_env_def<T>(name: &str, parse_fn: impl Fn(&str) -> StdResult<T>, def: T) -> T {
     match parse_env(name, parse_fn) {
         Ok(t) => t,
-        Err(_) => def, 
+        Err(_) => def,
     }
 }

@@ -16,16 +16,14 @@ macro_rules! lazy_string_hashset {
     };
 }
 
-pub use lazyify;
 pub use lazy_string_hashset;
+pub use lazyify;
 
 #[cfg(test)]
 mod tests {
     use crate::types::StaticHashSet;
 
-    static HASHSET: StaticHashSet<String> = lazy_string_hashset!(
-        "hello", "world"
-    );
+    static HASHSET: StaticHashSet<String> = lazy_string_hashset!("hello", "world");
 
     #[test]
     fn test_lazy_string_hashset() {

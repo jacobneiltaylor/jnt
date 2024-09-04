@@ -1,8 +1,12 @@
-use std::{error::Error, net};
+use crate::types::{Container, StdResult};
 use num_traits::Num;
-use crate::types::{StdResult, Container};
+use std::{error::Error, net};
 
-pub fn parse_int<T: Num>(token: &str, radix: u32) -> StdResult<T> where <T as Num>::FromStrRadixErr: Error, <T as Num>::FromStrRadixErr: 'static {
+pub fn parse_int<T: Num>(token: &str, radix: u32) -> StdResult<T>
+where
+    <T as Num>::FromStrRadixErr: Error,
+    <T as Num>::FromStrRadixErr: 'static,
+{
     Ok(<T as Num>::from_str_radix(token, radix)?)
 }
 
@@ -13,22 +17,26 @@ pub fn parse_bool(token: &str, truthy: impl Container<String>) -> bool {
 pub fn parse_ip_address(token: &str) -> StdResult<net::IpAddr> {
     match token.parse::<net::IpAddr>() {
         Ok(address) => Ok(address),
-        Err(_) => Err(Box::new(crate::errors::InvalidIpAddressError::from_str(token)))
+        Err(_) => Err(Box::new(crate::errors::InvalidIpAddressError::from_str(
+            token,
+        ))),
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use std::error::Error;
     use phf::phf_set;
+    use std::error::Error;
 
     use super::*;
 
-    const TRUTHY: crate::types::ConstHashSet<str> = phf_set!(
-        "yes", "on", "enabled",
-    );
+    const TRUTHY: crate::types::ConstHashSet<str> = phf_set!("yes", "on", "enabled",);
 
-    fn test_parse_int_impl<T: Num + std::fmt::Debug>(eight: T, ten: T, sixteen: T) where <T as Num>::FromStrRadixErr: Error, <T as Num>::FromStrRadixErr: 'static {
+    fn test_parse_int_impl<T: Num + std::fmt::Debug>(eight: T, ten: T, sixteen: T)
+    where
+        <T as Num>::FromStrRadixErr: Error,
+        <T as Num>::FromStrRadixErr: 'static,
+    {
         assert_eq!(parse_int::<T>("10", 8).unwrap(), eight);
         assert_eq!(parse_int::<T>("10", 10).unwrap(), ten);
         assert_eq!(parse_int::<T>("10", 16).unwrap(), sixteen);

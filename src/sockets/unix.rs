@@ -1,7 +1,7 @@
-use crate::types;
 use crate::macros::errors;
-use std::path::Path;
+use crate::types;
 use std::fs;
+use std::path::Path;
 
 use url::Url;
 
@@ -23,7 +23,7 @@ pub fn set_mode(listener: types::UnixListener, mode: u32) -> types::EmptyResult 
 
     match address.as_pathname() {
         Some(path) => Ok(fs::set_permissions(path, PermissionsExt::from_mode(mode))?),
-        None => Err(errors::opaque_err!("socket pathname invalid"))
+        None => Err(errors::opaque_err!("socket pathname invalid")),
     }
 }
 

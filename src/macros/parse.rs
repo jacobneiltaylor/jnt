@@ -16,8 +16,8 @@ macro_rules! bool_parser {
     };
 }
 
-pub use int_parser;
 pub use bool_parser;
+pub use int_parser;
 
 #[cfg(test)]
 mod tests {
@@ -25,9 +25,7 @@ mod tests {
 
     use crate::types::ConstHashSet;
 
-    const CONST_TRUTHY: ConstHashSet<str> = phf_set!(
-        "yes", "on", "enabled"
-    );
+    const CONST_TRUTHY: ConstHashSet<str> = phf_set!("yes", "on", "enabled");
 
     int_parser!(octal_u16, 8, u16);
     int_parser!(decimal_i32, 10, i32);

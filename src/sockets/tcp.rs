@@ -1,14 +1,14 @@
 use std::net;
 use url::Url;
 
-use crate::types;
 use crate::parse;
+use crate::types;
 
 use super::errors;
 
 pub fn open(address: net::IpAddr, port: u16) -> types::StdResult<net::TcpListener> {
     let sock_addr = net::SocketAddr::new(address, port);
-    return Ok(net::TcpListener::bind(sock_addr)?)
+    Ok(net::TcpListener::bind(sock_addr)?)
 }
 
 pub fn from_url(url: Url) -> types::StdResult<net::TcpListener> {

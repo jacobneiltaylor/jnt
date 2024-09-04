@@ -17,18 +17,16 @@ macro_rules! env {
 mod tests {
     use phf::phf_set;
 
-    use crate::types::ConstHashSet;
     use crate::macros::parse::bool_parser;
+    use crate::types::ConstHashSet;
 
-    const TRUTHY: ConstHashSet<str> = phf_set!(
-        "yes", "on", "enabled"
-    );
+    const TRUTHY: ConstHashSet<str> = phf_set!("yes", "on", "enabled");
 
     bool_parser!(bool_parser, TRUTHY);
 
     env!(get_my_envvar, "MY_STR", "default");
     env!(get_my_bool_envvar, "MY_BOOL", bool, false, bool_parser);
-    
+
     #[test]
     fn test_env_macro() {
         assert_eq!(get_my_envvar(), "default".to_string());

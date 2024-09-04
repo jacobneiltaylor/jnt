@@ -1,6 +1,6 @@
-use std::error::Error;
 use once_cell::sync::Lazy;
 use std::collections::{HashMap, HashSet};
+use std::error::Error;
 
 pub type StdResult<T> = Result<T, Box<dyn Error>>;
 pub type EmptyResult = StdResult<()>;

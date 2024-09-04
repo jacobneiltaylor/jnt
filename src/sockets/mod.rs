@@ -1,6 +1,6 @@
 pub mod errors;
-pub mod unix;
 pub mod tcp;
+pub mod unix;
 
 use crate::types;
 use std::net;
@@ -45,7 +45,7 @@ mod tests {
                 let addr = socket.local_addr().unwrap();
                 assert_eq!(addr.ip(), net::IpAddr::V4(net::Ipv4Addr::new(127, 0, 0, 1)));
                 assert_eq!(addr.port(), 15000);
-            },
+            }
             _ => panic!("should be tcp"),
         }
     }
@@ -67,7 +67,7 @@ mod tests {
             Listener::Unix(socket) => {
                 let addr = socket.local_addr().unwrap();
                 assert_eq!(addr.as_pathname().unwrap(), path);
-            },
+            }
             _ => panic!("should be unix"),
         }
     }
