@@ -1,21 +1,4 @@
-use std::fmt;
-use std::error::Error;
+use crate::macros::errors::string_err;
 
-#[derive(Debug, Clone)]
-pub struct OpaqueError {
-    message: String
-}
-
-impl fmt::Display for OpaqueError {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "{}", self.message)
-    }
-}
-
-impl OpaqueError {
-    pub fn from_str(message: &str) -> Self {
-        OpaqueError { message: message.to_string() }
-    }
-}
-
-impl Error for OpaqueError {}
+string_err!(OpaqueError, message, "{}");
+string_err!(InvalidIpAddressError, address, "invalid IPv4 address: {}");

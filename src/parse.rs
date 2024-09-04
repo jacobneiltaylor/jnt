@@ -1,4 +1,4 @@
-use std::error::Error;
+use std::{error::Error, net};
 use num_traits::Num;
 use crate::types::{StdResult, Container};
 
@@ -8,6 +8,13 @@ pub fn parse_int<T: Num>(token: &str, radix: u32) -> StdResult<T> where <T as Nu
 
 pub fn parse_bool(token: &str, truthy: impl Container<String>) -> bool {
     truthy.contains_item(token.to_string())
+}
+
+pub fn parse_ip_address(token: &str) -> StdResult<net::IpAddr> {
+    match token.parse::<net::IpAddr>() {
+        Ok(address) => Ok(address),
+        Err(_) => Err(Box::new(crate::errors::InvalidIpAddressError::from_str(token)))
+    }
 }
 
 #[cfg(test)]

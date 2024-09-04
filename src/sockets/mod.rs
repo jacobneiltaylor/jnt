@@ -1,8 +1,8 @@
+pub mod errors;
 pub mod unix;
 pub mod tcp;
 
 use crate::types;
-use crate::macros::errors;
 use std::net;
 
 use url::Url;
@@ -20,7 +20,7 @@ impl Listener {
         match url.scheme() {
             TCP_SCHEME => Ok(Listener::Tcp(tcp::from_url(url)?)),
             UNIX_SCHEME => Ok(Listener::Unix(unix::from_url(url)?)),
-            _ => Err(errors::opaque_err!("unsupported url scheme")),
+            scheme => Err(Box::new(errors::UnknownUrlSchemeError::from_str(scheme))),
         }
     }
 }

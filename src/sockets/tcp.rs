@@ -2,8 +2,9 @@ use std::net;
 use url::Url;
 
 use crate::types;
+use crate::parse;
 
-use anyhow::Context;
+use super::errors;
 
 pub fn open(address: net::IpAddr, port: u16) -> types::StdResult<net::TcpListener> {
     let sock_addr = net::SocketAddr::new(address, port);
@@ -11,16 +12,12 @@ pub fn open(address: net::IpAddr, port: u16) -> types::StdResult<net::TcpListene
 }
 
 pub fn from_url(url: Url) -> types::StdResult<net::TcpListener> {
-    let host = url.host().context("domain must be present")?;
-    let port = url.port().context("port must be present")?;
+    let host = errors::require_uri_option(url.host(), "host")?;
+    let port = errors::require_uri_option(url.port(), "port")?;
 
     match host {
         url::Host::Ipv6(address) => Ok(open(net::IpAddr::V6(address), port)?),
         url::Host::Ipv4(address) => Ok(open(net::IpAddr::V4(address), port)?),
-        url::Host::Domain(domain) => {
-            // IPv4 values may be interpreted as Domains
-            let address = domain.parse::<net::IpAddr>()?;
-            Ok(open(address, port)?)
-        }
+        url::Host::Domain(domain) => Ok(open(parse::parse_ip_address(domain)?, port)?),
     }
 }
