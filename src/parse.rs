@@ -1,4 +1,5 @@
-use crate::types::{Container, StdResult};
+use crate::types::StdResult;
+use contains::Container;
 use num_traits::Num;
 use std::{error::Error, net};
 
@@ -11,7 +12,7 @@ where
 }
 
 pub fn parse_bool(token: &str, truthy: impl Container<String>) -> bool {
-    truthy.contains_item(token.to_string())
+    truthy.does_contain(&token.to_string())
 }
 
 pub fn parse_ip_address(token: &str) -> StdResult<net::IpAddr> {
@@ -27,10 +28,11 @@ pub fn parse_ip_address(token: &str) -> StdResult<net::IpAddr> {
 mod tests {
     use phf::phf_set;
     use std::error::Error;
+    use crate::extensions::contains::ConstHashSetExt;
 
     use super::*;
 
-    const TRUTHY: crate::types::ConstHashSet<str> = phf_set!("yes", "on", "enabled",);
+    const TRUTHY: ConstHashSetExt<&str> = ConstHashSetExt::<&str>(phf_set!("yes", "on", "enabled",));
 
     fn test_parse_int_impl<T: Num + std::fmt::Debug>(eight: T, ten: T, sixteen: T)
     where

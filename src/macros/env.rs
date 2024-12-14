@@ -18,9 +18,9 @@ mod tests {
     use phf::phf_set;
 
     use crate::macros::parse::bool_parser;
-    use crate::types::ConstHashSet;
+    use crate::extensions::contains::ConstHashSetExt;
 
-    const TRUTHY: ConstHashSet<str> = phf_set!("yes", "on", "enabled");
+    const TRUTHY: ConstHashSetExt<&str> = ConstHashSetExt::<&str>(phf_set!("yes", "on", "enabled",));
 
     bool_parser!(bool_parser, TRUTHY);
 

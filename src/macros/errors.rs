@@ -39,3 +39,21 @@ macro_rules! string_err {
 }
 
 pub use string_err;
+
+#[cfg(test)]
+mod tests {
+    use crate::macros::errors::{string_err, opaque_err};
+    string_err!(TestError, message, "foo: {}");
+    
+    #[test]
+    fn test_opaque_error() {
+        let err = opaque_err!("foo");
+        assert_eq!(err.to_string(), "foo");
+    }
+
+    #[test]
+    fn test_string_err() {
+        let err = TestError::from_str("bar");
+        assert_eq!(err.to_string(), "foo: bar");
+    }
+}

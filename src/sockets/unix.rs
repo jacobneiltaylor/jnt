@@ -27,6 +27,11 @@ pub fn set_mode(listener: types::UnixListener, mode: u32) -> types::EmptyResult 
     }
 }
 
+#[cfg(unix)]
+pub fn from_url(url: Url) -> types::StdResult<types::UnixListener> {
+    open(url.path())
+}
+
 #[cfg(not(unix))]
 pub fn open<T: AsRef<Path>>(path: T) -> types::StdResult<types::UnixListener> {
     Err(errors::opaque_err!("not supported on non-unix platforms"))
@@ -37,6 +42,7 @@ pub fn set_mode(listener: types::UnixListener, mode: u32) -> types::EmptyResult 
     Err(errors::opaque_err!("not supported on non-unix platforms"))
 }
 
+#[cfg(not(unix))]
 pub fn from_url(url: Url) -> types::StdResult<types::UnixListener> {
-    open(url.path())
+    Err(errors::opaque_err!("not supported on non-unix platforms"))
 }

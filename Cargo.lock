@@ -29,6 +29,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "contains"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "086c7e27c9ec0cf60879d745f4d8caae6316aa10840bade1b3450c06dc604b1e"
+
+[[package]]
 name = "form_urlencoded"
 version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -52,6 +58,7 @@ name = "jnt"
 version = "0.1.0"
 dependencies = [
  "const_format",
+ "contains",
  "num-traits",
  "once_cell",
  "phf",

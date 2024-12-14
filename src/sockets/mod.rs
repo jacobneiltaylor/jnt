@@ -76,6 +76,13 @@ mod tests {
     fn test_unknown_url() {
         let url = get_url("unsupported://kwijibo:743");
         let err = Listener::from_url(url).err().unwrap();
-        assert_eq!(err.to_string(), "unsupported url scheme")
+        assert_eq!(err.to_string(), "unknown listener scheme: unsupported");
+    }
+
+    #[test]
+    fn test_invalid_domain() {
+        let url = get_url("tcp://kwijibo:743");
+        let err = Listener::from_url(url).err().unwrap();
+        assert_eq!(err.to_string(), "invalid IP address: kwijibo");
     }
 }

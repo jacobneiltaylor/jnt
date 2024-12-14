@@ -2,13 +2,22 @@
 name = "jnt"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
+description = "A utility crate full of just neat things"
+repository = "https://github.com/jacobneiltaylor/jnt"
+readme = "README.md"
+include = ["src/*.rs"]
 
 [lib]
 name = "jnt"
 path = "src/lib.rs"
 
+[features]
+default = []
+
 [dependencies]
 const_format = "0.2.32"
+contains = "0.1.0"
 num-traits = "0.2.19"
 once_cell = "1.19.0"
 phf = { version = "0.11.2", features = ["macros"] }
