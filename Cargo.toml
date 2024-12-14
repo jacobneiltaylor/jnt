@@ -6,7 +6,7 @@ license = "MIT"
 description = "A utility crate full of just neat things"
 repository = "https://github.com/jacobneiltaylor/jnt"
 readme = "README.md"
-include = ["src/*.rs"]
+include = ["src/**/*.rs"]
 
 [lib]
 name = "jnt"
