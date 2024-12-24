@@ -29,7 +29,16 @@ pub fn set_mode(listener: types::UnixListener, mode: u32) -> types::EmptyResult 
 
 #[cfg(unix)]
 pub fn from_url(url: Url) -> types::StdResult<types::UnixListener> {
-    open(url.path())
+    let path = Path::new(url.path());
+
+    if path.exists() {
+        fs::remove_file(path)?;
+    }
+
+    let socket = open(path)?;
+    fs::set_permissions(path, fs::Permissions::from_mode(0o666))?; // TODO: make this configurable
+    
+    Ok(socket)
 }
 
 #[cfg(not(unix))]
