@@ -27,6 +27,7 @@ macro_rules! list_parser {
 
 pub use bool_parser;
 pub use int_parser;
+pub use list_parser;
 
 #[cfg(test)]
 mod tests {
