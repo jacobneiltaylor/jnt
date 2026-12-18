@@ -42,7 +42,6 @@ pub use string_err;
 
 #[cfg(test)]
 mod tests {
-    use crate::macros::errors::{string_err, opaque_err};
     string_err!(TestError, message, "foo: {}");
     
     #[test]

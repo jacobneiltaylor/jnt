@@ -13,6 +13,8 @@ macro_rules! env {
     };
 }
 
+pub use env;
+
 #[cfg(test)]
 mod tests {
     use phf::phf_set;
