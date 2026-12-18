@@ -16,6 +16,15 @@ macro_rules! bool_parser {
     };
 }
 
+#[macro_export]
+macro_rules! list_parser {
+    ($name:ident, $split:literal) => {
+        fn $name(value: &str) -> $crate::types::StdResult<Vec<&str>> {
+            Ok(value.split($split).collect())
+        }
+    };
+}
+
 pub use bool_parser;
 pub use int_parser;
 
@@ -33,6 +42,8 @@ mod tests {
 
     bool_parser!(const_bool_parser, CONST_TRUTHY);
 
+    list_parser!(comma_split, ",");
+
     #[test]
     fn test_int_parser_macro() {
         assert_eq!(octal_u16("10").unwrap(), 8);
@@ -45,5 +56,14 @@ mod tests {
         assert!(const_bool_parser("yes").unwrap());
         assert!(const_bool_parser("on").unwrap());
         assert!(const_bool_parser("enabled").unwrap());
+    }
+
+    #[test]
+    fn test_list_parser_macro() {
+        let lst = comma_split("foo,bar,baz").unwrap();
+
+        assert!(lst.get(0).unwrap() == &"foo");
+        assert!(lst.get(1).unwrap() == &"bar");
+        assert!(lst.get(2).unwrap() == &"baz");
     }
 }
